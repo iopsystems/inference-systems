@@ -46,15 +46,54 @@ Web search was used aggressively, with the current year (2026) included in queri
 - **Top Projects table goes first** so a reader who only has 60 seconds gets the names and one-line value props.
 - **Sources section** is grouped by topic, not by document order. ~150 citations.
 
-## How to refresh
+## Monthly refresh playbook
 
-To bring the report up to date in N months:
+The report is intended to be refreshed **monthly**. The cadence is short enough that most months produce small deltas; the goal is steady upkeep, not a yearly rewrite.
 
-1. Re-run the four research briefs with the same structure, updating the year in queries.
-2. Diff the new findings against the existing **Settled vs. Unsettled summary table**; promote items that have settled, surface new unsettled ones.
-3. Update the **Top Projects** table only if a new project has crossed the bar of "if you're picking what to track, this is on the short list" — resist churn.
-4. For closed-source providers, re-check job postings, engineering blogs, and recent post-mortems. Update confidence labels if anything has been confirmed.
-5. Keep the Part IV "Research Ahead of Implementation" section honest — move items into Part II once they're productized.
+### Inputs to scan every month
+
+Treat these as the standing watchlist. Spend ~15–30 minutes per source:
+
+- **Engine release notes (last month):** vLLM, SGLang, TensorRT-LLM, lmdeploy, MAX, llama.cpp. Extract any new feature flag, kernel, or scheduler change.
+- **Control-plane release notes:** Dynamo, llm-d, AIBrix, KServe, Ray Serve. Extract version bumps, new CRDs, new routing policies.
+- **KV / transport:** LMCache, Mooncake, NIXL release notes; vLLM connector PRs; new storage backends.
+- **Engineering blogs (last month):** vLLM blog, LMSYS/SGLang blog, NVIDIA Developer blog, Red Hat Developer, Google Cloud blog, AWS ML blog, Anyscale, Together, Fireworks, BentoML, Character.AI, Modular.
+- **Conferences with proceedings dropping recently:** MLSys, OSDI, NSDI, SOSP, ASPLOS, EuroSys, ATC, FAST. Check the most recent proceedings and any pre-prints from accepted papers.
+- **Closed-source provider signals:** Anthropic / OpenAI / Google / xAI / Meta blogs and changelogs. Skim job postings on their boards (filter to "inference", "serving", "kernels", "platform"). Check status pages for outage post-mortems.
+- **arXiv (cs.DC, cs.LG):** filter for "LLM serving", "KV cache", "disaggregation", "speculative decoding", "MoE inference". The signal-to-noise is poor; rely on subagents to do the first pass.
+
+### Monthly checklist
+
+1. **Diff the engine + control-plane release notes** against the report's project sections (Part I). If a project has a new major version with material changes, update its bullets. If a new project has appeared and looks like it might cross the "Top Projects" bar, note it but don't promote yet — wait one more cycle to see if it sticks.
+2. **Promote/demote in the Settled vs. Unsettled table (Part II).** If something previously "Unsettled" has converged across at least two of the major engines, move it to "Settled." If a new contention has emerged (e.g., a new format war, a new kernel debate), add it to "Unsettled."
+3. **Re-check closed-source speculation (Part III).** Look for confirmations that flip a claim from `[Speculation]` → `[Credible]` or `[Credible]` → `[Confirmed]`. Don't downgrade unless something is actively contradicted; just date-stamp.
+4. **Sweep Part IV "Research Ahead of Implementation."** Anything that was research-stage and has now landed in vLLM/SGLang/TRT-LLM/Dynamo gets moved into Part II. Keep the section short — drop items that have been there for >6 months without uptake.
+5. **Top Projects table:** edit only if a project has crossed (or fallen off) the "what to track" bar. Aim for ≤1 change per month. Resist churn.
+6. **Sources section:** add new citations next to existing ones in the right topic group; do not reshuffle. If a source is dead, replace with the canonical alternative.
+7. **Date-stamp the report.** Update the "April 2026" header in `sota/report.md` to the current month. This is the single most important signal that a refresh actually happened.
+
+### How to run the refresh
+
+The report was synthesized from four parallel research subagents (see "Research methodology"). For monthly refresh:
+
+- Re-use the same four briefs, but **constrain each agent to "what's changed since [last refresh date]"** — pass the prior report as context and ask for a delta.
+- Each agent should return a concise change list (added, modified, deprecated), not a full rewrite.
+- Apply changes to `sota/report.md` as small, targeted edits — preserve section structure and ordering.
+
+### What not to do
+
+- Don't rewrite settled sections; only patch them.
+- Don't add a new project to the Top Projects table the same month it ships v0.1 — give it one cycle to prove it's not vaporware.
+- Don't expand Part III speculation without new evidence; closed-source claims drift fast and unsupported additions erode trust in the whole section.
+- Don't let the Sources list grow without bound — if a citation is superseded by a newer canonical source, replace rather than append.
+
+### Refresh log
+
+Append one line per refresh below — month, summary of changes, who/what ran it.
+
+| Month | Summary | Refreshed by |
+|---|---|---|
+| 2026-04 | Initial report. | Claude (initial synthesis from 4 research subagents). |
 
 ## Known limitations
 
