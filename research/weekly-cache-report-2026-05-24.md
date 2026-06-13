@@ -16,7 +16,7 @@
 
 ### 1. vLLM × Novita AI — PegaFlow: Production-Grade External KV Cache (May 18, 2026)
 
-- Reference: [vLLM Blog — vLLM x Novita AI: PegaFlow for Production-Grade External KV Cache (May 18, 2026)](https://blog.vllm.ai/2026/05/18/pegaflow-novita.html). Companion: [novitalabs/pegaflow on GitHub](https://github.com/novitalabs/pegaflow).
+- Reference: [vLLM Blog — vLLM x Novita AI: PegaFlow for Production-Grade External KV Cache (May 18, 2026)](https://vllm.ai/blog/2026-05-18-pegaflow). Companion: [novitalabs/pegaflow on GitHub](https://github.com/novitalabs/pegaflow).
 - Summary: PegaFlow is a **standalone Rust process** that integrates with vLLM (and SGLang) via the external KV-cache connector interface. It offloads KV cache to host DRAM or SSD and shares it across nodes over RDMA, running as a sidecar so the cache survives engine restarts and scales independently of the inference replica set. The design rationale is squarely "GIL-free, zero Python overhead on the hot path, Prometheus + OTLP observability, drop-in connector" — i.e., production hygiene around a tiered/distributed KV store. It is the first first-party vLLM-blog feature of an *external* KV-cache implementation that is not part of LMCache or Mooncake.
 - Novelty: Medium-high. The "external KV cache as a sidecar Rust process with its own lifecycle" framing is distinct from LMCache (Python-embedded) and Mooncake (cross-instance store). It crystallizes the pattern the v0.21.0 HMA/Mooncake-connector work made possible: the KV tier is now a separate, language-of-choice service.
 - Impact: High for operators standing up tiered KV in production — independent restart/scaling and RDMA-cross-node sharing without taking on LMCache's deployment shape were both common asks.
