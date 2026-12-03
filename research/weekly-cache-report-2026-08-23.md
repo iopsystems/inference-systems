@@ -12,7 +12,7 @@ Window (UTC): [2026-08-16 12:00, 2026-08-23 12:00). Entry dates give the source�
 
 ### CacheRoute balances prefix affinity against queueing
 
-2026-08-20 · CacheRoute periodically assigns frequently reused keys to servers based on expected load. On the main semi-synthetic workload, Llama-3.3-70B in FP8 on 60 H100 GPUs sustained 176 queries per second with CacheRoute under a 3.5-second 99th-percentile time-to-first-token target. That was 2.3 times the 76 queries per second sustained by Preble, the strongest of five baselines. On two Qwen3-32B workloads, the smaller savings from reuse left CacheRoute behind or tied with ordinary load balancing. [Paper, first version](https://arxiv.org/abs/2608.19677v1)
+2026-08-20 · CacheRoute periodically assigns frequently reused keys to servers based on expected load. On the main semi-synthetic workload, Llama-3.3-70B in FP8 on 60 H100 GPUs sustained 176 queries per second with CacheRoute under a 3.5-second 99th-percentile time-to-first-token target. That was 2.3 times the 76 queries per second sustained by Preble, the strongest of five baselines. On two Qwen3-32B workloads, CacheRoute raised the cache hit rate by only 8–11 percentage points, too little to offset the uneven load it created. On one it reached half the capacity of a cache-blind load balancer at the 3.5-second target. On the other it tied that balancer at a 5-second target. [Paper, first version](https://arxiv.org/abs/2608.19677v1)
 
 ### ReCache prepares tool schemas once for reuse by agents
 
