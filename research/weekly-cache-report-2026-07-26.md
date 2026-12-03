@@ -1,6 +1,6 @@
 # Weekly cache research report — 2026-07-26
 
-Window (UTC): [2026-07-19 12:00, 2026-07-26 12:00).
+Window (UTC): [2026-07-19 12:00, 2026-07-26 12:00). Entry dates are the cited arXiv versions’ submission dates.
 
 ## Academic and idea-forward work
 
@@ -14,7 +14,7 @@ Window (UTC): [2026-07-19 12:00, 2026-07-26 12:00).
 
 ## Self-check
 
-The two first submissions appeared July 20 and July 24. They address different units of reuse. Searched paper and venue listings, project and storage posts, lab announcements, and curated trackers. Checked selected items against earlier reports.
+Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 

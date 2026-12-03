@@ -1,12 +1,14 @@
 # Weekly cache research report — 2026-10-18
 
-Window (UTC): [2026-10-11 12:00, 2026-10-18 12:00).
+Window (UTC): [2026-10-11 12:00, 2026-10-18 12:00). Entry dates give the source’s publication date (arXiv submission for preprints, publisher’s date for posts and announcements).
 
 ## Production measurements and empirical studies
 
 ### vLLM pushes KV blocks directly to the decode worker
 
-2026-10-14 · The decode worker reserves memory while the prompt is still being processed. The prefill worker then writes KV blocks directly there, removing a router round trip from the handoff. In a two-node Qwen3-32B test on AWS, the authors report up to 3× better first-token latency than pull mode. [Publisher’s report](https://vllm.ai/blog/2026-10-14-nixl-push-connector)
+2026-10-14 · The decode worker reserves memory while the prompt is still being processed. The prefill worker then writes KV blocks directly there, removing a router round trip from the handoff. In pull mode the decode worker initiates the transfer after prefill. In a two-node Qwen3-32B test on AWS with decode-side prefix caching disabled, 16K-token inputs at eight queries per second took about 540 ms to first token in push mode versus 1,744 ms in pull mode. [vLLM blog post](https://vllm.ai/blog/2026-10-14-nixl-push-connector)
+
+## Academic and idea-forward work
 
 ### Range keeps small reuse units from becoming small storage reads
 
@@ -14,9 +16,9 @@ Window (UTC): [2026-10-11 12:00, 2026-10-18 12:00).
 
 ## Self-check
 
-The vLLM post dates its push-mode benchmark October 14. The storage-restore paper appeared October 15. Searched paper and venue listings, project and storage posts, lab announcements, and curated trackers. Checked selected items against earlier reports.
+Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 
-- [vLLM pushes KV blocks directly to the decode worker](https://vllm.ai/blog/2026-10-14-nixl-push-connector)
+- [Push-Based KV Transfer to Improve TTFT and TPOT for Disaggregated Inference in vLLM](https://vllm.ai/blog/2026-10-14-nixl-push-connector)
 - [Range: Decoupling KV-Cache Reuse Granularity from Storage Work](https://arxiv.org/abs/2610.21241v1)

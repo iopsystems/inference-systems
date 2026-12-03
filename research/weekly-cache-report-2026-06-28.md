@@ -1,6 +1,6 @@
 # Weekly cache research report — 2026-06-28
 
-Window (UTC): [2026-06-21 12:00, 2026-06-28 12:00).
+Window (UTC): [2026-06-21 12:00, 2026-06-28 12:00). Entry dates are the cited arXiv versions’ submission dates.
 
 ## Academic and idea-forward work
 
@@ -14,7 +14,7 @@ Window (UTC): [2026-06-21 12:00, 2026-06-28 12:00).
 
 ## Self-check
 
-Both papers have June v1 records. The Netpreme HiCache post carries a July byline despite its June URL. Searched paper and venue listings, project and storage posts, lab announcements, and curated trackers. Checked selected items against earlier reports.
+The June 25 Dragonfly release post could not be verified at the cited project URL. Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 

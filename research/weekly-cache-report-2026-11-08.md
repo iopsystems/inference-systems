@@ -1,27 +1,34 @@
 # Weekly cache research report — 2026-11-08
 
-Window (UTC): [2026-11-01 12:00, 2026-11-08 12:00).
+Window (UTC): [2026-11-01 12:00, 2026-11-08 12:00). Entry dates give the source’s publication date (arXiv submission for preprints, publisher’s date for posts and announcements).
 
 ## Production measurements and empirical studies
 
 ### Supermicro publishes a persistent KV storage design
 
-2026-11-05 · Supermicro, IBM, and NVIDIA paired IBM Storage Scale with Dynamo so inference workers can recover reusable context from shared storage. The design extends the [Dynamo partner deployments covered in April](./weekly-cache-report-2026-04-21.md) with a Supermicro storage configuration. The vendors describe the benefits of keeping context available beyond GPU memory. [Publisher’s report](https://ir.supermicro.com/news/news-details/2026/Supermicro-Launches-KV-Cache-Solution-with-IBM-and-NVIDIA-Demonstrating-Significant-Inference-Performance-Benefits/default.aspx)
-
-### MORTIS uses program variables to predict prefix reuse
-
-2026-11-05 · A compiler can see which prompt components different calls share and when a component goes out of scope. MORTIS uses that information to reorder prompts and guide eviction and prefetch. Against SGLang, the authors measured geometric-mean speedups of 1.45× in job completion and 1.49× in throughput. [Paper, first version](https://arxiv.org/abs/2611.08638v1)
+2026-11-05 · Supermicro, IBM, and NVIDIA combined Supermicro storage servers, IBM Storage Scale, and NVIDIA Dynamo so KV cache is shared across GPU nodes and clusters. The design extends the [Dynamo partner deployments covered in April](./weekly-cache-report-2026-04-21.md). In joint Supermicro–NVIDIA tests on an unnamed 120-billion-parameter model, the vendors report up to 56× faster time to first token at 130,000-token prompts than without a KV cache. The press release gives no absolute latencies and defers details to an IBM Redbook. [Supermicro press release](https://ir.supermicro.com/news/news-details/2026/Supermicro-Launches-KV-Cache-Solution-with-IBM-and-NVIDIA-Demonstrating-Significant-Inference-Performance-Benefits/default.aspx)
 
 ### Session completion distinguishes dead state from an idle prefix
 
 2026-11-06 · A long pause can mean that a session will return or that its private state will never be used again. The authors compared retention policies on traces and found that workload-specific recurrence estimates reduced dead state by up to 40%. They propose exposing workload, session, and completion signals to the storage layer. [Paper, first version](https://arxiv.org/abs/2611.10178v1)
 
+## Academic and idea-forward work
+
+### SeKV measures transfers as well as GPU residency
+
+2026-11-04 · The [July 5 report](./weekly-cache-report-2026-07-05.md) covered SeKV’s first memory measurements. The revision compares its selective reconstruction with ShadowKV and reports one third as much data transferred per decoding step. At 128K context the authors report half the peak GPU memory and one third less total memory than full KV caching. [Revised paper, version 2](https://arxiv.org/abs/2606.31145v2)
+
+### MORTIS uses program variables to predict prefix reuse
+
+2026-11-05 · A compiler can see which prompt components different calls share and when a component goes out of scope. MORTIS uses that information to reorder prompts and guide eviction and prefetch. Against SGLang, the authors measured geometric-mean speedups of 1.45× in job completion and 1.49× in throughput. [Paper, first version](https://arxiv.org/abs/2611.08638v1)
+
 ## Self-check
 
-Both preprints appeared in the first week of November. Supermicro published its storage announcement November 5. Searched paper and venue listings, project and storage posts, lab announcements, and curated trackers. Checked selected items against earlier reports.
+Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 
-- [Supermicro publishes a persistent KV storage design](https://ir.supermicro.com/news/news-details/2026/Supermicro-Launches-KV-Cache-Solution-with-IBM-and-NVIDIA-Demonstrating-Significant-Inference-Performance-Benefits/default.aspx)
+- [Supermicro Launches KV Cache Solution with IBM and NVIDIA Demonstrating Significant Inference Performance Benefits](https://ir.supermicro.com/news/news-details/2026/Supermicro-Launches-KV-Cache-Solution-with-IBM-and-NVIDIA-Demonstrating-Significant-Inference-Performance-Benefits/default.aspx)
 - [MORTIS: Compiler-Guided KV-Cache Management for LLM Agent Programs](https://arxiv.org/abs/2611.08638v1)
 - [The Storage View Of KV Cache: Characterizing Cache Behavior Across LLM Workloads](https://arxiv.org/abs/2611.10178v1)
+- [SeKV: Resolution-Adaptive KV Cache with Hierarchical Semantic Memory for Long-Context LLM Inference (v2)](https://arxiv.org/abs/2606.31145v2)

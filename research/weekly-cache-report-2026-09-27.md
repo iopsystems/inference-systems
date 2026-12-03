@@ -1,12 +1,14 @@
 # Weekly cache research report — 2026-09-27
 
-Window (UTC): [2026-09-20 12:00, 2026-09-27 12:00).
+Window (UTC): [2026-09-20 12:00, 2026-09-27 12:00). Entry dates give the source’s publication date (arXiv submission for preprints, publisher’s date for posts and announcements).
 
 ## Production measurements and empirical studies
 
 ### WEKA and Nebius replay eight hours of coding traffic
 
-2026-09-24 · The [June 7 report](./weekly-cache-report-2026-06-07.md) covered WEKA’s shared cache on Oracle Cloud. Nebius and WEKA now report an eight-hour DeepSeek-V4-Pro replay on HGX B300. Adding the shared tier raised the hit rate from 40% to 93% and served 2.4× as many requests on the same node. [Publisher’s report](https://nebius.com/blog/posts/nebius-weka-shared-kv-cache-benchmark-hgx-b300)
+2026-09-24 · The [June 7 report](./weekly-cache-report-2026-06-07.md) covered WEKA’s shared cache on Oracle Cloud. Nebius and WEKA now report an eight-hour DeepSeek-V4-Pro replay on HGX B300. Adding the shared tier raised the hit rate from 40% to 93% and served 2.4× as many requests on the same node. [Nebius benchmark report](https://nebius.com/blog/posts/nebius-weka-shared-kv-cache-benchmark-hgx-b300)
+
+## Academic and idea-forward work
 
 ### KVSET estimates the memory needed for a target hit rate
 
@@ -18,10 +20,10 @@ Window (UTC): [2026-09-20 12:00, 2026-09-27 12:00).
 
 ## Self-check
 
-Both papers have first submissions in this window. Capacity estimation and eviction policy are distinct contributions. Searched paper and venue listings, project and storage posts, lab announcements, and curated trackers. Checked selected items against earlier reports.
+The September 22 LMCache raw-block post could not be verified at the cited project URL and was omitted. Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 
-- [WEKA and Nebius replay eight hours of coding traffic](https://nebius.com/blog/posts/nebius-weka-shared-kv-cache-benchmark-hgx-b300)
+- [Nebius and WEKA benchmark distributed KV cache for agentic inference on NVIDIA HGX B300](https://nebius.com/blog/posts/nebius-weka-shared-kv-cache-benchmark-hgx-b300)
 - [The KV Cache Working Set: Online Capacity Planning for LLM Inference Systems](https://arxiv.org/abs/2609.27746v1)
 - [RR-Evict: Fine-Grained Prefix Cache Eviction beyond LRU for Agentic LLM Serving](https://arxiv.org/abs/2609.32278v1)

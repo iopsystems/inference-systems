@@ -1,12 +1,12 @@
 # Weekly cache research report — 2026-09-20
 
-Window (UTC): [2026-09-13 12:00, 2026-09-20 12:00).
+Window (UTC): [2026-09-13 12:00, 2026-09-20 12:00). Entry dates give the source’s publication date (arXiv submission for preprints, publisher’s date for posts and announcements).
 
 ## Production measurements and empirical studies
 
 ### SGLang measures four-bit KV storage under load
 
-2026-09-16 · The SGLang, Qwen, and NVIDIA teams compared NVFP4 and FP8 caches. At one million tokens, the smaller format admitted two complete requests where FP8 admitted one. Under capacity pressure mean first-token latency fell by 0.74–10.72%, even though quantization added overhead in the prefill tests. [Publisher’s report](https://www.lmsys.org/blog/2026-09-16-nvfp4-kv-cache/)
+2026-09-16 · The SGLang, Qwen, and NVIDIA teams compared NVFP4 and FP8 caches for Qwen3.8-27B on one RTX PRO 6000 GPU. With a context-length override to test one million tokens, beyond the model’s native 262,144, the smaller format admitted two complete requests where FP8 admitted one. Under capacity pressure mean first-token latency fell by 0.74–10.72%, even though quantization added overhead in the prefill tests. [LMSYS blog post](https://www.lmsys.org/blog/2026-09-16-nvfp4-kv-cache/)
 
 ### PrefixBench-H100 separates cache pressure from scheduler effects
 
@@ -14,9 +14,9 @@ Window (UTC): [2026-09-13 12:00, 2026-09-20 12:00).
 
 ## Self-check
 
-The SGLang comparison and the H100 study use different hardware and workloads. Their first-token results are reported separately. Searched paper and venue listings, project and storage posts, lab announcements, and curated trackers. Checked selected items against earlier reports.
+Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 
-- [SGLang measures four-bit KV storage under load](https://www.lmsys.org/blog/2026-09-16-nvfp4-kv-cache/)
+- [Accelerating Long-Context and Agentic Inference with NVFP4 KV Cache](https://www.lmsys.org/blog/2026-09-16-nvfp4-kv-cache/)
 - [PrefixBench-H100: Characterizing Prefix Reuse and Time-to-First-Token in H100 LLM Serving](https://arxiv.org/abs/2609.19657v1)

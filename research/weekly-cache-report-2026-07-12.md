@@ -1,12 +1,12 @@
 # Weekly cache research report — 2026-07-12
 
-Window (UTC): [2026-07-05 12:00, 2026-07-12 12:00).
+Window (UTC): [2026-07-05 12:00, 2026-07-12 12:00). Entry dates give the source’s publication date (arXiv submission for preprints, publisher’s date for posts and announcements).
 
 ## Production measurements and empirical studies
 
 ### Netpreme measures a dedicated memory tier for SGLang HiCache
 
-2026-07-08 · Netpreme connected X-Mem to SGLang’s hierarchical prefix cache. On prompts with heavily reused prefixes, its test reports a 6.7× first-token latency improvement over host DRAM. This is new hardware evidence for the [HiCache capability covered June 14](./weekly-cache-report-2026-06-14.md). [Publisher’s report](https://www.lmsys.org/blog/2026-06-27-netpreme-xmem/)
+2026-07-08 · Netpreme's X-Mem is a rack memory node that GPUs reach peer to peer. In a post on the LMSYS blog, Netpreme connected it to SGLang's hierarchical prefix cache (HiCache) as a KV tier. In Netpreme's single-request test with GPU prefix caching disabled, time to first token was up to about 6.7× lower than with HiCache's host-DRAM tier. The test used Qwen3-30B-A3B on one H100-class GPU. This is new hardware evidence for the [HiCache default covered June 14](./weekly-cache-report-2026-06-14.md). [Netpreme post on the LMSYS blog](https://www.lmsys.org/blog/2026-06-27-netpreme-xmem/)
 
 ## Academic and idea-forward work
 
@@ -16,9 +16,9 @@ Window (UTC): [2026-07-05 12:00, 2026-07-12 12:00).
 
 ## Self-check
 
-Netpreme dates its post July 8. The June date in its URL would place the measurement two reports too early. Searched paper and venue listings, project and storage posts, lab announcements, and curated trackers. Checked selected items against earlier reports.
+Netpreme’s byline dates the post July 8 despite the June date in its URL. Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 
 - [KVpop -- Key-Value Cache Compression with Predictive Online Pruning](https://arxiv.org/abs/2607.05061v1)
-- [Netpreme measures a dedicated memory tier for SGLang HiCache](https://www.lmsys.org/blog/2026-06-27-netpreme-xmem/)
+- [Accelerating SGLang HiCache with Netpreme X‑Mem™ MPU](https://www.lmsys.org/blog/2026-06-27-netpreme-xmem/)

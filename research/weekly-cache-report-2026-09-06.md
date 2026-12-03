@@ -1,12 +1,12 @@
 # Weekly cache research report — 2026-09-06
 
-Window (UTC): [2026-08-30 12:00, 2026-09-06 12:00).
+Window (UTC): [2026-08-30 12:00, 2026-09-06 12:00). Entry dates give the source’s publication date (arXiv submission for preprints, publisher’s date for posts and announcements).
 
 ## Production measurements and empirical studies
 
 ### MLPerf Storage adds a KV-cache test
 
-2026-09-01 · MLCommons published version 3.0 results with a test for reading and writing inference KV state. It gives storage teams a common workload for comparing cache I/O. An application’s time to first token also depends on hit rate and the cost of recomputing a missed prefix. [Publisher’s report](https://mlcommons.org/2026/09/mlperf-storage-v3-0-results/)
+2026-09-01 · MLCommons published version 3.0 results with a test for reading and writing inference KV state. It gives storage teams a common workload for comparing cache I/O. An application’s time to first token also depends on hit rate and the cost of recomputing a missed prefix. [MLCommons benchmark announcement](https://mlcommons.org/2026/09/mlperf-storage-v3-0-results/)
 
 ## Academic and idea-forward work
 
@@ -16,9 +16,9 @@ Window (UTC): [2026-08-30 12:00, 2026-09-06 12:00).
 
 ## Self-check
 
-The benchmark entry uses the September 1 results announcement. The eviction paper was first submitted September 3. Searched paper and venue listings, project and storage posts, lab announcements, and curated trackers. Checked selected items against earlier reports.
+Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 
-- [MLPerf Storage adds a KV-cache test](https://mlcommons.org/2026/09/mlperf-storage-v3-0-results/)
+- [MLCommons Releases New MLPerf Storage v3.0 Benchmark Results](https://mlcommons.org/2026/09/mlperf-storage-v3-0-results/)
 - [Random Attention: Rethinking KV Cache Eviction for Efficient Reasoning](https://arxiv.org/abs/2609.03430v1)
