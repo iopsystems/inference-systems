@@ -20,7 +20,7 @@ Window (UTC): [2026-09-20 12:00, 2026-09-27 12:00). Entry dates give the sourceâ
 
 ## Self-check
 
-The September 22 LMCache raw-block post could not be verified at the cited project URL and was omitted. Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
+A lead on a September 22 LMCache raw-block post could not be verified on the projectâ€™s site and was left out. Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 

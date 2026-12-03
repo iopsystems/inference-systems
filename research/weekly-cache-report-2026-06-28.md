@@ -14,7 +14,7 @@ Window (UTC): [2026-06-21 12:00, 2026-06-28 12:00). Entry dates are the cited ar
 
 ## Self-check
 
-The June 25 Dragonfly release post could not be verified at the cited project URL. Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
+A lead on a June 25 Dragonfly release post could not be verified on the project’s site and was left out. Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 

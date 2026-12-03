@@ -6,7 +6,7 @@ Window (UTC): [2026-11-22 12:00, 2026-11-29 12:00). Entry dates give the source�
 
 ### An NVMe KV pool keeps pace with DRAM on Kimi K3
 
-2026-11-23 · The [August 2 report](./weekly-cache-report-2026-08-02.md) described K3's hybrid cache. In a post on the vLLM blog, AMD and Embedded LLM test where to keep that cache between agent turns. They replayed AgentX, SemiAnalysis's benchmark of recorded Claude Code sessions, on AMD MI355X systems. A 1.8 TB NVMe pool in MoRI UMBP matched the throughput of an equal-size DRAM pool within 1% on Kimi K3. The default configuration uses a 64 GB write buffer and 16 GiB for read staging. With the write buffer reduced to 4 MiB at 70 sessions, NVMe served 13,847 tokens per second per GPU versus 13,380 for the equal-size DRAM pool. [vLLM blog post](https://vllm.ai/blog/2026-11-23-skip-the-dram-tier)
+2026-11-23 · The [August 2 report](./weekly-cache-report-2026-08-02.md) described K3's hybrid cache. In a post on the vLLM blog, AMD and Embedded LLM test where to keep that cache between agent turns. They replayed AgentX, SemiAnalysis's benchmark of recorded Claude Code sessions, on AMD MI355X systems. A 1.8 TB NVMe pool in MoRI UMBP matched the throughput of an equal-size DRAM pool within 1% on Kimi K3. In most runs UMBP used a 64 GB write buffer and a 16 GiB read-staging buffer. With the write buffer cut to 4 MiB, the smallest UMBP accepts, NVMe served 3.5% and 2.5% more tokens per second per GPU than DRAM at 70 sessions on two machine pairs, and 6.7% fewer at 96 sessions (12,403 versus 13,296). [vLLM blog post](https://vllm.ai/blog/2026-11-23-skip-the-dram-tier)
 
 ### Choosing a replacement policy for a cloud analytics cache
 

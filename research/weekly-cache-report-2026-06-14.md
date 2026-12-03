@@ -16,7 +16,7 @@ Window (UTC): [2026-06-07 12:00, 2026-06-14 12:00). Entry dates give the sourceâ
 
 ## Self-check
 
-The vLLM URL for June 12 MiniMax M3 support could not be verified. Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
+A lead on vLLMâ€™s June 12 MiniMax M3 support could not be verified at a primary source and was left out. Indexed searches covered arXiv, venue programs, project and vendor posts, lab announcements, and curated lists. Individual sites may have unindexed material. Checked primary links and earlier coverage for repeats.
 
 ## References
 
