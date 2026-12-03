@@ -10,7 +10,7 @@ Window (UTC): [2026-09-06 12:00, 2026-09-13 12:00). Entry dates give the source�
 
 ### vLLM explains when an offloaded block frees GPU memory
 
-2026-09-10 · [vLLM 0.23.0](./weekly-cache-report-2026-06-21.md) introduced object-store offload. The September post dates the tiering framework to v0.22 and gives no separate introduction version for the local NVMe filesystem tier. It explains how the tiered design frees a GPU block once its host copy completes, allowing slower storage writes to proceed from host memory. It also benchmarks a local NVMe filesystem tier on two H100s with Qwen3.6-35B-A3B. Beyond 128 multi-turn conversations, the disk tier more than doubled prefill throughput versus GPU-only or CPU offload as their caches filled. [vLLM blog post](https://vllm.ai/blog/2026-09-10-tiered-kv-offloading)
+2026-09-10 · [vLLM 0.23.0](./weekly-cache-report-2026-06-21.md) introduced object-store offload. The post does not say which vLLM release added the local NVMe filesystem tier it benchmarks. It explains how the tiered design frees a GPU block once its host copy completes, allowing slower storage writes to proceed from host memory. It also benchmarks a local NVMe filesystem tier on two H100s with Qwen3.6-35B-A3B. Beyond 128 multi-turn conversations, the disk tier more than doubled prefill throughput versus GPU-only or CPU offload as their caches filled. [vLLM blog post](https://vllm.ai/blog/2026-09-10-tiered-kv-offloading)
 
 ## Academic and idea-forward work
 

@@ -6,7 +6,7 @@ Window (UTC): [2026-10-18 12:00, 2026-10-25 12:00). Entry dates give the source�
 
 ### llm-d 1.0 adds flow control to cache-aware routing
 
-2026-10-20 · Earlier [llm-d coverage](./weekly-cache-report-2026-04-21.md) described routing a request to a replica that holds its prefix. Version 1.0 now queues by tenant and priority before dispatch so an overloaded backend need not accept more work. The project reports deployments across clouds, accelerator vendors, and enterprises. [llm-d release announcement](https://llm-d.ai/blog/llm-d-v1.0-state-of-the-art-inference-ready-for-day-2)
+2026-10-20 · Earlier [llm-d coverage](./weekly-cache-report-2026-04-21.md) described routing a request to a replica that holds its prefix. Version 1.0 now queues by tenant and priority before dispatch so an overloaded backend need not accept more work. The project reports production deployments. The announcement gives no benchmark for flow control. [llm-d release announcement](https://llm-d.ai/blog/llm-d-v1.0-state-of-the-art-inference-ready-for-day-2)
 
 ### Cloudflare fetches only the requested parts of large objects
 

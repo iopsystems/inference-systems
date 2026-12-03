@@ -6,13 +6,13 @@ Window (UTC): [2026-08-16 12:00, 2026-08-23 12:00). Entry dates give the source�
 
 ### LMCache encrypts the durable copy of KV state
 
-2026-08-19 · The [earlier LMCache report](./weekly-cache-report-2026-04-21.md) described moving KV beyond individual engines. LMCache now applies authenticated encryption between host memory and durable storage. Host and GPU copies remain readable by the serving process. The authors report 29 extra bytes per stored chunk. [LMCache blog post](https://blog.lmcache.ai/en/2026/08/19/encrypt-kv-cache-at-rest-lmcache/)
+2026-08-19 · The [earlier LMCache report](./weekly-cache-report-2026-04-21.md) described moving KV beyond individual engines. LMCache now applies authenticated encryption between host memory and durable storage. Host and GPU copies remain readable by the serving process. The authors report 29 extra bytes per stored chunk. They cite roughly 4–8 GB/s per core for AES-128-GCM on processors with AES-NI. The post gives no workload measurement of LMCache throughput or latency with encryption enabled. [LMCache blog post](https://blog.lmcache.ai/en/2026/08/19/encrypt-kv-cache-at-rest-lmcache/)
 
 ## Academic and idea-forward work
 
 ### CacheRoute balances prefix affinity against queueing
 
-2026-08-20 · CacheRoute periodically assigns frequently reused keys to servers based on expected load. In a semi-synthetic workload on 60 H100 GPUs, the authors sustained 176 queries per second under a 3.5-second 99th-percentile latency target. Two 32B workloads show the limit. When reuse saves little work, uneven load can erase the gain. [Paper, first version](https://arxiv.org/abs/2608.19677v1)
+2026-08-20 · CacheRoute periodically assigns frequently reused keys to servers based on expected load. On the main semi-synthetic workload, Llama-3.3-70B in FP8 on 60 H100 GPUs sustained 176 queries per second with CacheRoute under a 3.5-second 99th-percentile time-to-first-token target. That was 2.3 times the 76 queries per second sustained by Preble, the strongest of five baselines. On two Qwen3-32B workloads, the smaller savings from reuse left CacheRoute behind or tied with ordinary load balancing. [Paper, first version](https://arxiv.org/abs/2608.19677v1)
 
 ### ReCache prepares tool schemas once for reuse by agents
 
