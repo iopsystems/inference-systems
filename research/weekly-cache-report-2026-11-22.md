@@ -10,11 +10,11 @@ Window (UTC): [2026-11-15 12:00, 2026-11-22 12:00). Entry dates are the cited ar
 
 ### FlatCake expands the comparison to three storage baselines
 
-2026-11-18 · The [November 1 report](./weekly-cache-report-2026-11-01.md) covered the original Mooncake comparison. The revision adds Mooncake-GDS, which reads through GPUDirect Storage, and Tutti, an SSD-direct store covered in the [May 17 report](./weekly-cache-report-2026-05-17.md). On the Claude Code trace with DeepSeek-V4-Flash, the revised evaluation reports a 91.6% hit rate for FlatCake, compared with 94% in v1. The abstract gives one figure, 71.1%, for all three baselines. FlatCake delivers up to 2.16× their token throughput. [Revised paper, version 2](https://arxiv.org/abs/2610.38355v2)
+2026-11-18 · The [November 1 report](./weekly-cache-report-2026-11-01.md) covered the original Mooncake comparison. The revision adds Mooncake-GDS, which reads through GPUDirect Storage, and Tutti, an SSD-direct store covered in the [May 17 report](./weekly-cache-report-2026-05-17.md). On the Claude Code trace with DeepSeek-V4-Flash, the revised evaluation reports a 91.6% hit rate for FlatCake, compared with 94% in v1. Under load, each of the three baselines reached a 71.1% delivered hit rate. FlatCake delivers up to 2.16× their token throughput. [Revised paper, version 2](https://arxiv.org/abs/2610.38355v2)
 
 ### RoCoKV measures compressed decoding on a reasoning benchmark
 
-2026-11-19 · RoCoKV prunes more aggressively when a reasoning model is confident and discounts tokens similar to its recent reasoning. On AIME25 with DeepSeek-R1-Distill-Llama-8B in vLLM, the authors measured 38% more throughput than with a full cache. In the accuracy comparison, RoCoKV scored 23.75% at the largest tested budget, 7.5 percentage points below the full cache. [Paper, first version](https://arxiv.org/abs/2611.25433v1)
+2026-11-19 · RoCoKV prunes more aggressively when a reasoning model is confident and discounts tokens similar to its recent reasoning. On AIME25 with DeepSeek-R1-Distill-Llama-8B in vLLM, the authors measured 38% more throughput than with a full cache at a 512-token budget. In a separate accuracy test with a larger budget averaging 649 tokens, RoCoKV scored 23.75%, 7.5 percentage points below the full cache. [Paper, first version](https://arxiv.org/abs/2611.25433v1)
 
 ## Self-check
 
