@@ -12,7 +12,7 @@ Window (UTC): [2026-08-30 12:00, 2026-09-06 12:00). Entry dates give the source�
 
 ### Random eviction tests what reasoning caches need to preserve
 
-2026-09-03 · Random Attention keeps the prompt intact and samples reasoning tokens independently within each attention head. Across four models and six reasoning tasks it matched TriAttention, the strongest prior eviction method the authors tested, on quality. In vLLM with 32,000-token generations, it served 32–43% more tokens per second than TriAttention by avoiding the scoring step. [Paper, first version](https://arxiv.org/abs/2609.03430v1)
+2026-09-03 · Random Attention keeps the prompt intact and samples reasoning tokens independently within each attention head. Across four models and six reasoning tasks, its average accuracy was comparable to TriAttention’s. The authors compressed the cache about fourfold on most tasks and threefold on LiveCodeBench. Both eviction methods scored below full attention in the main accuracy table. In a separate vLLM test on one H200 with a 2,048-token cache budget, 1,000-token prompts, and 32,000-token generations, Random Attention served 32–43% more output tokens per second than TriAttention. [Paper, first version](https://arxiv.org/abs/2609.03430v1)
 
 ## Self-check
 

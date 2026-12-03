@@ -10,7 +10,7 @@ Window (UTC): [2026-07-19 12:00, 2026-07-26 12:00). Entry dates are the cited ar
 
 ### HiKV filters both tokens and elements within tokens
 
-2026-07-24 · HiKV first removes low-importance tokens, then loads selected elements of each surviving token. A hardware sorter serves both stages. The authors report up to 7.95× faster attention computation against the uncompressed baseline. The result covers the attention operation rather than a full serving workload. [Paper, first version](https://arxiv.org/abs/2607.22389v1)
+2026-07-24 · HiKV first removes low-importance tokens, then loads selected elements of each surviving token. A hardware sorter serves both stages. The authors synthesized the accelerator design and modeled decoding and DRAM access on the same simulated hardware for every method. With 4,096-token prompts and one request at a time, they selected compression settings that kept the average task score within 1% of the uncompressed FP16 baseline. On Mistral-7B they report 7.95× faster modeled decoding than that baseline. The abstract attributes the same figure to attention computation alone. [Paper, first version](https://arxiv.org/abs/2607.22389v1)
 
 ## Self-check
 
