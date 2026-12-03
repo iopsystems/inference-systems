@@ -6,7 +6,7 @@ Window (UTC): [2026-08-09 12:00, 2026-08-16 12:00). Entry dates give the source�
 
 ### Curvine shares cached prefixes between SageMaker pods
 
-2026-08-12 · The authors used Curvine, a distributed cache filesystem, to pool node-local NVMe storage for vLLM replicas on Amazon SageMaker HyperPod. A request can recover a prefix written by another pod, even after routing sends it to a cold replica. One replica loaded all 1,925 cached tokens from another node in 56 ms. In a separate Qwen2-7B-Instruct benchmark on two A10G GPUs, a 2,500-token prompt took 774 ms to reach the first token with cold prefill and 287 ms with cross-node reuse. At 500 tokens the two paths took about the same time. [AWS Machine Learning Blog](https://aws.amazon.com/blogs/machine-learning/tiered-kv-cache-for-large-llms-on-amazon-sagemaker-hyperpod-with-curvine/)
+2026-08-12 · The authors used Curvine, a distributed cache filesystem, to pool node-local NVMe storage for vLLM replicas on Amazon SageMaker HyperPod. With one replica on each of two G6e nodes, the second replica loaded all 1,925 tokens cached by the first in 56 ms. In a Qwen2-7B-Instruct benchmark on two ml.g5.4xlarge nodes with A10G GPUs, a 2,500-token prompt took 774 ms to reach the first token with cold prefill and 287 ms with cross-node reuse. At 500 tokens the two paths took about the same time. [AWS Machine Learning Blog](https://aws.amazon.com/blogs/machine-learning/tiered-kv-cache-for-large-llms-on-amazon-sagemaker-hyperpod-with-curvine/)
 
 ## Academic and idea-forward work
 
