@@ -6,17 +6,17 @@ Window (UTC): [2026-11-22 12:00, 2026-11-29 12:00). Entry dates give the source�
 
 ### An NVMe KV pool keeps pace with DRAM on Kimi K3
 
-2026-11-23 · The [August 2 report](./weekly-cache-report-2026-08-02.md) described K3's hybrid cache. In a post on the vLLM blog, AMD and Embedded LLM test where to keep that cache between agent turns. They replayed AgentX, SemiAnalysis's benchmark of recorded Claude Code sessions, on AMD MI355X systems. A 1.8 TB NVMe pool in MoRI UMBP matched the throughput of an equal-size DRAM pool within 1% on Kimi K3. In most runs UMBP used a 64 GB write buffer and a 16 GiB read-staging buffer. With the write buffer cut to 4 MiB, the smallest UMBP accepts, NVMe served 3.5% and 2.5% more tokens per second per GPU than DRAM at 70 sessions on two machine pairs, and 6.7% fewer at 96 sessions (12,403 versus 13,296). [vLLM blog post](https://vllm.ai/blog/2026-11-23-skip-the-dram-tier)
+2026-11-23 · The [August 2 report](./weekly-cache-report-2026-08-02.md) described K3’s hybrid cache. AMD and Embedded LLM, an inference infrastructure company, replayed [AgentX’s recorded coding sessions](./weekly-cache-report-2026-09-13.md) on MI355X GPUs. They used UMBP, the unified memory and bandwidth pool in AMD’s MoRI library, to place KV blocks on DRAM or NVMe. A 1.8 TB NVMe pool matched an equal-size DRAM pool within 1% on Kimi K3. Most runs used a 64 GB write buffer and a 16 GiB read-staging buffer, together under 5% of the pool. With the write buffer reduced to 4 MiB, NVMe served 3.5% and 2.5% more tokens per second per GPU than DRAM at 70 sessions on two machine pairs, and 6.7% fewer at 96 sessions (12,403 versus 13,296). [vLLM blog post](https://vllm.ai/blog/2026-11-23-skip-the-dram-tier)
 
 ### Choosing a replacement policy for a cloud analytics cache
 
-2026-11-25 · For a database reading remote objects, a hit on a tiny object and a hit that avoids a long download have different values. The authors compared policies using remote-download latency saved alongside object and byte hit ratios. Filtering objects with no reuse drove byte efficiency, while simple size-aware policies remained competitive across workloads. [Paper, first version](https://arxiv.org/abs/2611.33977v1)
+2026-11-25 · For a database reading remote objects, a hit on a tiny object and a hit that avoids a long download have different values. The authors compared 22 replacement policies using remote-download latency saved alongside object and byte hit ratios. Filtering objects with no reuse drove byte efficiency. Size-aware policies including GreedyDual-Size (GDS) and its frequency-aware variant (GDSF) consistently retained more objects at a fixed cache size and improved object hit ratio. [Paper, first version](https://arxiv.org/abs/2611.33977v1)
 
 ## Academic and idea-forward work
 
 ### LoomKV compresses KV records across memory tiers
 
-2026-11-24 · LoomKV stores variable-length records and decompresses them directly into GPU pages. On AgentX, at capacities where LMCache’s least-recently-used policy loses most cache hits, LoomKV’s tier mode delivered 2.7–3.6× the goodput of uncompressed LMCache tiers. When raw capacity was sufficient, compression cost up to 2.2% throughput. [Paper, first version](https://arxiv.org/abs/2611.32954v1)
+2026-11-24 · LoomKV’s tier mode stores losslessly compressed records in host memory or SSD and restores them directly into GPU pages. Its pool mode also keeps variable-length records on the GPU and matches FlashAttention-3’s numerical accuracy. The authors count goodput as requests per minute with time to first token at most two seconds and inter-token latency at most 40 ms. On AgentX, where uncompressed LMCache tiers ran short of capacity, compressed tiers delivered 2.7–3.6× their goodput. With ample capacity, compression cost up to 2.2% throughput. [Paper, first version](https://arxiv.org/abs/2611.32954v1)
 
 ## Self-check
 

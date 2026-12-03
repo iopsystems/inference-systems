@@ -6,7 +6,7 @@ Window (UTC): [2026-11-08 12:00, 2026-11-15 12:00). Entry dates give the source�
 
 ### A brief arrival burst can keep a prefix cache cold for an hour
 
-2026-11-10 · The authors ran Qwen3-8B on vLLM in pairs with the same base arrivals. One server received about 16 extra sessions over five minutes. In nine of twelve pairs, its hit ratio fell to 10–12% while its no-burst twin sustained 95%. The extra sessions displaced one another’s prefixes for the remaining 70 minutes. In seven separate recovery tests, throttling new arrivals restored one run. Suspending admitted sessions until their state fit restored all seven. [Paper, first version](https://arxiv.org/abs/2611.13412v1)
+2026-11-10 · The authors ran Qwen3-8B on vLLM in pairs with the same base arrivals. One server received about 16 extra sessions over five minutes. In nine of twelve pairs, only the burst server degraded. Its hit ratio fell to 10–12% while its no-burst twin sustained 95%. In two pairs both servers degraded, and in one neither did. In seven separate recovery tests, throttling new arrivals restored one run. Suspending admitted sessions until their state fit restored all seven. [Paper, first version](https://arxiv.org/abs/2611.13412v1)
 
 ### LMCache coordinates reusable prefixes across servers
 

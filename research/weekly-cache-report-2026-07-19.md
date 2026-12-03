@@ -6,15 +6,15 @@ Window (UTC): [2026-07-12 12:00, 2026-07-19 12:00). Entry dates give the source�
 
 ### S4-FIFO uses a learned model to set S3-FIFO's parameters
 
-2026-07-13 · The OSDI paper "Learning-Augmented Heuristics" trains a model on 4,140 production traces to set the cache-level parameters of a FIFO-based eviction policy. The data path keeps the policy's simple reads and writes. On 1,035 evaluation traces, the authors' S4-FIFO improved mean efficiency, by their metric, 26% over S3-FIFO and 8% over 3L-Cache. [OSDI paper](https://www.usenix.org/conference/osdi26/presentation/xia)
+2026-07-13 · The authors trained S4-FIFO on 4,140 production traces. Its model sets the sizes of the small and ghost queues, the access counts needed for promotion from either queue, and the fraction of the small queue where repeat hits do not increment the count. The authors measure the fraction of FIFO’s misses an eviction policy avoids. Across 1,035 evaluation traces at the larger cache size, S4-FIFO’s mean miss-ratio reduction was 26% greater than S3-FIFO’s and 8% greater than 3L-Cache’s. The latter learns how far in the future each object will be reused. [OSDI paper](https://www.usenix.org/conference/osdi26/presentation/xia)
 
 ### Token roles can bias an eviction policy
 
-2026-07-14 · To test whether eviction preserves the answer to a question about nested JSON, the author allocated SnapKV’s retention budget by token role. With 5–20% of the cache, this closed 63–98% of the exact-match accuracy gap between H2O eviction and the full cache. Matching the downstream accuracy of parser-provided role labels with a learned labeler remains open. [Paper, first version](https://arxiv.org/abs/2607.13205v1)
+2026-07-14 · The author used labels from a JSON parser to split SnapKV’s retention budget by each token’s structural role. On questions about values in nested JSON, with 5–20% of the cache, the fraction of answers matching exactly was 0.56–0.86. H2O eviction scored 0.00–0.02 and the full cache scored 0.88. The policy closed 63–98% of that accuracy gap. Matching the parser-labeled result with a learned labeler remains open. [Paper, first version](https://arxiv.org/abs/2607.13205v1)
 
 ### Reserving cache space when output length is unknown
 
-2026-07-18 · Under-reserving memory can force a server to interrupt generation. Over-reserving leaves capacity idle. The authors jointly choose reservations, routing, and GPU parallelism using uncertainty in output length. In production-trace replay they report up to 56% lower cost than fixed-quantile reservations with competitive tail latency. [Paper, first version](https://arxiv.org/abs/2607.16892v1)
+2026-07-18 · Under-reserving memory can force a server to interrupt generation. Over-reserving leaves capacity idle. The authors jointly choose reservations, routing, and GPU parallelism using uncertainty in output length. In trace-driven evaluation on BurstGPT, Azure, and ShareGPT workloads, they report up to 56% lower cost than fixed-quantile reservations with competitive 99th-percentile latency. [Paper, first version](https://arxiv.org/abs/2607.16892v1)
 
 ## Self-check
 
