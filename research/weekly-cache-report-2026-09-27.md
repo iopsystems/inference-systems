@@ -12,7 +12,7 @@ Window (UTC): [2026-09-20 12:00, 2026-09-27 12:00). Entry dates give the source�
 
 ### KVSET estimates the memory needed for a target hit rate
 
-2026-09-23 · KVSET counts how many distinct pages a workload touches between uses of a cache page. That lets it estimate the hit rate at many capacities in one pass and account for all pages in a prefix. The authors compared its predictions with production traces and measurements from deployed caches. [Paper, first version](https://arxiv.org/abs/2609.27746v1)
+2026-09-23 · KVSET counts how many distinct pages a workload touches between uses of a cache page. That lets it estimate the hit rate at many capacities in one pass and account for all pages in a prefix. On 10,000 requests from the authors’ internal coding-agent service, predicted hit rates closely tracked those measured with SGLang and Mooncake at the tested capacities. Figure 3 plots the comparison without reporting a numerical prediction error. In a 24,000-request trace, KVSET estimated that 1 TiB would preserve the unlimited-cache hit rate for 95% of requests and 5 TiB for 99%. [Paper, first version](https://arxiv.org/abs/2609.27746v1)
 
 ### RR-Evict retains partial histories for idle agents
 

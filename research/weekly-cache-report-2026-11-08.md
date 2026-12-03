@@ -20,7 +20,7 @@ Window (UTC): [2026-11-01 12:00, 2026-11-08 12:00). Entry dates give the source�
 
 ### MORTIS uses program variables to predict prefix reuse
 
-2026-11-05 · A compiler can see which prompt components different calls share and when a component goes out of scope. MORTIS uses that information to reorder prompts and guide eviction and prefetch. Against SGLang, the authors measured geometric-mean speedups of 1.45× in job completion and 1.49× in throughput. [Paper, first version](https://arxiv.org/abs/2611.08638v1)
+2026-11-05 · A compiler can see which prompt components different calls share and when a component goes out of scope. MORTIS uses that information to reorder prompts and guide eviction and prefetch. The authors ran four agents with Qwen3-32B-AWQ on one A40 for fact checking (HoVer), coding (HumanEval), tool use (BFCL), and financial analysis (FinanceBench). Across workloads and concurrency levels, jobs finished 1.45× faster and throughput rose 1.49× over SGLang (geometric means). The largest speedups were 1.99× and 1.97×, respectively. [Paper, first version](https://arxiv.org/abs/2611.08638v1)
 
 ## Self-check
 
