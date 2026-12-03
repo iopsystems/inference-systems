@@ -6,7 +6,7 @@ Window (UTC): [2026-07-19 12:00, 2026-07-26 12:00). Entry dates are the cited ar
 
 ### C²KV composes compressed spans without changing the base model
 
-2026-07-20 · A separately trained extractor converts spans into compressed KV representations that can be concatenated when a request arrives. That makes independently prepared text reusable in new combinations. Across long-context benchmarks, the authors report up to 17× inference speedup. [Paper, first version](https://arxiv.org/abs/2607.17715v1)
+2026-07-20 · A separately trained extractor converts spans into compressed KV representations that can be concatenated when a request arrives. That makes independently prepared text reusable in new combinations. On seven LongBench tasks, the authors compared time to first token against recomputing the entire prompt and other reuse methods. The abstract reports up to 17× faster inference on long contexts without identifying the model, comparator, or timing metric for that figure. [Paper, first version](https://arxiv.org/abs/2607.17715v1)
 
 ### HiKV filters both tokens and elements within tokens
 

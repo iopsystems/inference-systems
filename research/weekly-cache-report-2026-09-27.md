@@ -6,7 +6,7 @@ Window (UTC): [2026-09-20 12:00, 2026-09-27 12:00). Entry dates give the source�
 
 ### WEKA and Nebius replay eight hours of coding traffic
 
-2026-09-24 · The [June 7 report](./weekly-cache-report-2026-06-07.md) covered WEKA’s shared cache on Oracle Cloud. Nebius and WEKA now report an eight-hour DeepSeek-V4-Pro replay on HGX B300. Adding the shared tier raised the hit rate from 40% to 93% and served 2.4× as many requests on the same node. [Nebius benchmark report](https://nebius.com/blog/posts/nebius-weka-shared-kv-cache-benchmark-hgx-b300)
+2026-09-24 · The [June 7 report](./weekly-cache-report-2026-06-07.md) covered WEKA’s shared cache on Oracle Cloud. Nebius and WEKA now report an eight-hour DeepSeek-V4-Pro replay on HGX B300. Both runs used one eight-GPU node, the same vLLM stack, and 512 active sessions. Adding the shared tier raised the hit rate from 40% with GPU memory alone to 93%. Over eight hours the node served 55,694 requests versus 23,015, or 2.4 times as many. With the shared tier, 97% of requests produced their first token within five seconds, versus 44% with GPU memory alone. [Nebius benchmark report](https://nebius.com/blog/posts/nebius-weka-shared-kv-cache-benchmark-hgx-b300)
 
 ## Academic and idea-forward work
 

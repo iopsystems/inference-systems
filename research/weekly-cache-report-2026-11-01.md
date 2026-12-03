@@ -6,7 +6,7 @@ Window (UTC): [2026-10-25 12:00, 2026-11-01 12:00). Entry dates are the cited ar
 
 ### FlatCake separates SSD reads from the DRAM queue
 
-2026-10-28 · FlatCake reads KV state directly into a bounded GPU window and gives DRAM and SSD independent queues. On a Claude Code trace with DeepSeek-V4-Flash, the authors report a 94% hit rate under load versus 64% for Mooncake. They also report 1.6× total token throughput. [Paper, first version](https://arxiv.org/abs/2610.38355v1)
+2026-10-28 · FlatCake reads KV state directly into a bounded GPU window and gives DRAM and SSD independent queues. On a Claude Code trace with DeepSeek-V4-Flash, the authors report a 94% hit rate under load versus 64% for Mooncake. At one request per second, FlatCake delivered 98,300 tokens per second versus Mooncake’s 61,600, or 1.6 times the total token throughput. [Paper, first version](https://arxiv.org/abs/2610.38355v1)
 
 ### HiState stores recurrent checkpoints separately from token KV
 

@@ -6,7 +6,7 @@ Window (UTC): [2026-10-04 12:00, 2026-10-11 12:00). Entry dates are the cited ar
 
 ### Prior request order can change the answer after partial KV reuse
 
-2026-10-05 · Two requests with the same prompt can inherit different cached state from earlier requests. On a rolling-agent workload with a fixed 5% recomputation budget, recomputing document-aligned regions reduced answer variation across request orders from 69.0% to 26.1%. Both policies achieved about the same median first-token speedup. [Paper, first version](https://arxiv.org/abs/2610.05833v1)
+2026-10-05 · Two requests with the same prompt can inherit different cached state from earlier requests. On a rolling-agent workload with a fixed 5% recomputation budget, recomputing document-aligned regions reduced answer variation from 69.0% with CacheBlend’s token-level top-k policy to 26.1%. For each request, the authors compared answers across all ten pairs of five request orders and counted how often the answers differed. Both policies achieved about a 5.7× median first-token speedup relative to full prefill. [Paper, first version](https://arxiv.org/abs/2610.05833v1)
 
 ## Academic and idea-forward work
 

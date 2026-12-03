@@ -4,9 +4,9 @@ Window (UTC): [2026-08-02 12:00, 2026-08-09 12:00). Entry dates give the source�
 
 ## Production measurements and empirical studies
 
-### vLLM partitions the decode cache across context positions
+### vLLM measures long-context throughput with decode context parallelism
 
-2026-08-07 · Tensor parallelism alone can duplicate cache data once there are more GPUs than KV heads. Decode context parallelism splits the cached sequence across GPUs so the freed memory can hold more concurrent requests. The team benchmarks long-context serving and identifies Kimi K3 measurements as future work. [vLLM blog post](https://vllm.ai/blog/2026-08-07-decode-context-parallelism)
+2026-08-07 · Tensor parallelism alone can duplicate cache data once there are more GPUs than KV heads. Decode context parallelism splits the cached sequence across GPUs so the freed memory can hold more concurrent requests. The [May 17 report](./weekly-cache-report-2026-05-17.md) noted support for decode context parallelism. The August post measures recent improvements on Kimi K2.6 in NVFP4 on one node with eight B200 GPUs. With median input length around 67,000 tokens and outputs around 400 tokens, tensor parallelism alone filled KV memory at 64 concurrent requests and plateaued near 1,863 tokens per second per GPU. Decode context parallelism reached 6,091 tokens per second per GPU at 512 concurrent requests with KV memory 82% full. The team identifies Kimi K3 measurements as future work. [vLLM blog post](https://vllm.ai/blog/2026-08-07-decode-context-parallelism)
 
 ## Academic and idea-forward work
 

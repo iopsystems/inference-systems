@@ -6,7 +6,7 @@ Window (UTC): [2026-07-05 12:00, 2026-07-12 12:00). Entry dates give the source�
 
 ### Netpreme measures a dedicated memory tier for SGLang HiCache
 
-2026-07-08 · Netpreme's X-Mem is a rack memory node that GPUs reach peer to peer. In a post on the LMSYS blog, Netpreme connected it to SGLang's hierarchical prefix cache (HiCache) as a KV tier. In Netpreme's single-request test with GPU prefix caching disabled, time to first token was up to about 6.7× lower than with HiCache's host-DRAM tier. The test used Qwen3-30B-A3B on one H100-class GPU. This is new hardware evidence for the [HiCache default covered June 14](./weekly-cache-report-2026-06-14.md). [Netpreme post on the LMSYS blog](https://www.lmsys.org/blog/2026-06-27-netpreme-xmem/)
+2026-07-08 · Netpreme's X-Mem is a rack memory node that GPUs reach peer to peer. In a post on the LMSYS blog, Netpreme connected it to SGLang's hierarchical prefix cache (HiCache) as a KV tier. In Netpreme's single-request test with GPU prefix caching disabled, time to first token was up to about 6.7× lower than with HiCache's host-DRAM tier. Netpreme compared storage tiers using Qwen3-30B-A3B-Instruct-2507-FP8 on one H100-class GPU. The [June 14 report](./weekly-cache-report-2026-06-14.md) covered a separate change to HiCache defaults for hybrid models. [Netpreme post on the LMSYS blog](https://www.lmsys.org/blog/2026-06-27-netpreme-xmem/)
 
 ## Academic and idea-forward work
 

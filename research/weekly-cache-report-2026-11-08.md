@@ -10,7 +10,7 @@ Window (UTC): [2026-11-01 12:00, 2026-11-08 12:00). Entry dates give the source�
 
 ### Session completion distinguishes dead state from an idle prefix
 
-2026-11-06 · A long pause can mean that a session will return or that its private state will never be used again. The authors compared retention policies on traces and found that workload-specific recurrence estimates reduced dead state by up to 40%. They propose exposing workload, session, and completion signals to the storage layer. [Paper, first version](https://arxiv.org/abs/2611.10178v1)
+2026-11-06 · A long pause can mean that a session will return or that its private state will never be used again. Across 11 production and public traces covering 15 workloads, the authors found that workload-specific recurrence estimates reduced dead state by up to 40% compared with a single global idle timeout. They propose exposing workload, session, and completion signals to the storage layer. [Paper, first version](https://arxiv.org/abs/2611.10178v1)
 
 ## Academic and idea-forward work
 
